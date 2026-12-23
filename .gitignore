@@ -1,0 +1,21 @@
+# Dependencies and build output
+node_modules/
+build/
+dist/
+.forge/
+
+# Secrets
+tools/.env
+.env
+
+# Internal Confluence data: never publish
+test/fixtures/
+inventory-output/
+migration-output/
+test/receive.html
+
+# Local-only
+.claude/
+vendor/
+.DS_Store
+*.log

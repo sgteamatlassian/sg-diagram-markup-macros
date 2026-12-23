@@ -1,0 +1,12 @@
+{
+  "name": "sg-diagram-and-markup-macros",
+  "version": "1.0.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "description": "Forge app: PlantUML, Mermaid, Markdown, LaTeX, HTML and CSV macros for Confluence Cloud, rendered in the browser.",
+  "scripts": {
+    "build": "npm --prefix static/macros run build",
+    "deploy": "npm run build && forge deploy",
+    "lint": "forge lint"
+  }
+}

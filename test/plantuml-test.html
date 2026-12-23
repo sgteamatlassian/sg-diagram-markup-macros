@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>PlantUML in-browser test</title>
+  <style>
+    body { font: 13px system-ui, sans-serif; margin: 16px; }
+    .row { border-top: 1px solid #ddd; padding: 8px 0; }
+    .ok { color: #1a7f37; } .err { color: #cf222e; }
+    .svg { max-width: 600px; max-height: 300px; overflow: auto; }
+  </style>
+</head>
+<body>
+  <h1>PlantUML in-browser test</h1>
+  <p id="status">loading…</p>
+  <div id="out"></div>
+  <script src="../vendor/plantuml/viz-global.js"></script>
+  <script type="module">
+    import { renderToString } from '../vendor/plantuml/plantuml.js';
+    const render = (src, opts) => new Promise((ok, err) => renderToString(src.split(/\r\n|\r|\n/), ok, err, opts));
+
+    let fixtures;
+    try {
+      fixtures = await (await fetch('./fixtures/plantuml.json')).json();
+    } catch {
+      fixtures = [
+        { title: 'sample sequence', code: '@startuml\nAlice -> Bob: hello\n@enduml' },
+        { title: 'sample class (graphviz)', code: '@startuml\nclass A\nclass B\nA --> B\n@enduml' },
+      ];
+    }
+    const results = [];
+    const show = new URLSearchParams(location.search).has('show');
+    const t0 = performance.now();
+    for (const [i, f] of fixtures.entries()) {
+      const t = performance.now();
+      let r;
+      try {
+        const svg = await render(f.code, { maxSvgSize: 0 });
+        r = { i, title: f.title, ok: true, ms: Math.round(performance.now() - t), size: svg.length };
+        if (show) r.svg = svg;
+      } catch (e) {
+        r = { i, title: f.title, ok: false, ms: Math.round(performance.now() - t), error: String(e).slice(0, 300) };
+      }
+      results.push(r);
+      const div = document.createElement('div');
+      div.className = 'row';
+      div.innerHTML = `<b class="${r.ok ? 'ok' : 'err'}">${r.ok ? 'OK' : 'ERROR'}</b> #${i} ${f.title ?? ''} (${r.ms} ms)` +
+        (r.ok ? '' : `<pre>${r.error.replace(/</g, '&lt;')}</pre>`) +
+        (r.svg ? `<div class="svg">${r.svg}</div>` : '');
+      document.getElementById('out').append(div);
+    }
+    window.__results = results;
+    const ok = results.filter((r) => r.ok).length;
+    document.getElementById('status').textContent =
+      `${ok}/${results.length} rendered, total ${Math.round(performance.now() - t0)} ms`;
+  </script>
+</body>
+</html>

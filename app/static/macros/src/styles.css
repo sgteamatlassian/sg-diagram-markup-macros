@@ -1,0 +1,53 @@
+/* Shared styles. Colours use Atlassian design tokens so light and dark themes work
+   (view.theme.enable() sets data-color-mode on <html> and provides the tokens). */
+html, body {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--ds-text, #172b4d);
+  font: 14px/1.5 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+}
+
+.macro { padding: 2px 0; }
+.macro-content { overflow-x: auto; }
+.diagram-svg { max-width: 100%; height: auto; display: block; }
+.macro-caption {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--ds-text-subtle, #44546f);
+  text-align: center;
+}
+.macro-empty { color: var(--ds-text-subtlest, #626f86); font-style: italic; padding: 8px 0; }
+.macro-error {
+  border-left: 4px solid var(--ds-border-danger, #e2483d);
+  background: var(--ds-background-danger, #ffeceb);
+  padding: 8px 12px;
+}
+.macro-error pre { white-space: pre-wrap; margin: 4px 0 0; font-size: 12px; }
+
+/* Markdown */
+.markdown-body h1, .markdown-body h2 { border-bottom: 1px solid var(--ds-border, #dfe1e6); padding-bottom: 4px; }
+.markdown-body code { background: var(--ds-background-neutral, #f1f2f4); padding: 1px 4px; border-radius: 3px; font-size: 90%; }
+.markdown-body pre { background: var(--ds-background-neutral, #f1f2f4); padding: 10px; border-radius: 4px; overflow-x: auto; }
+.markdown-body pre code { background: none; padding: 0; }
+.markdown-body table, .csv-table { border-collapse: collapse; margin: 8px 0; }
+.markdown-body th, .markdown-body td, .csv-table th, .csv-table td {
+  border: 1px solid var(--ds-border, #dfe1e6);
+  padding: 4px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+.markdown-body th, .csv-table th { background: var(--ds-background-neutral, #f1f2f4); }
+.markdown-body blockquote { margin: 0; padding-left: 12px; border-left: 4px solid var(--ds-border, #dfe1e6); color: var(--ds-text-subtle, #44546f); }
+.markdown-body img { max-width: 100%; }
+.markdown-alert { padding: 4px 12px; margin: 8px 0; border-left: 4px solid; }
+.markdown-alert-note { border-color: var(--ds-border-information, #1d7afc); }
+.markdown-alert-tip { border-color: var(--ds-border-success, #22a06b); }
+.markdown-alert-important { border-color: var(--ds-border-discovery, #8270db); }
+.markdown-alert-warning { border-color: var(--ds-border-warning, #e56910); }
+.markdown-alert-caution { border-color: var(--ds-border-danger, #e2483d); }
+.markdown-alert-title { font-weight: 600; margin: 4px 0; }
+
+.csv-note { font-size: 12px; color: var(--ds-text-subtlest, #626f86); }
+.latex-text { white-space: pre-wrap; }
+.html-host { display: block; }

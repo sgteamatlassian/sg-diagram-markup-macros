@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edit macro</title>
+  <link rel="stylesheet" href="./editor.css">
+</head>
+<body>
+  <form id="form" class="editor">
+    <header>
+      <h1 id="title">Edit macro</h1>
+      <div class="actions">
+        <button type="button" id="cancel">Cancel</button>
+        <button type="submit" id="save" class="primary">Save</button>
+      </div>
+    </header>
+    <div class="panes">
+      <section class="left">
+        <div class="row" id="sourceRow">
+          <label>Content
+            <select id="source">
+              <option value="text">Typed in here</option>
+              <option value="attachment">From a page attachment</option>
+            </select>
+          </label>
+          <label id="attachmentLabel" hidden>Attachment
+            <select id="attachment"></select>
+          </label>
+        </div>
+        <textarea id="code" spellcheck="false" autocomplete="off"></textarea>
+        <label class="caption">Caption (optional)
+          <input id="caption" type="text">
+        </label>
+        <fieldset id="options"></fieldset>
+      </section>
+      <section class="right">
+        <div class="preview-title">Preview</div>
+        <div id="preview"></div>
+      </section>
+    </div>
+  </form>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

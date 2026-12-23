@@ -1,0 +1,96 @@
+# SG Diagram and Markup Macros
+#
+# Six Confluence macros that render text-based content entirely in the browser:
+# PlantUML, Mermaid, Markdown, LaTeX, HTML and CSV.
+# Replaces the Warsaw Dynamics "Macro Pack" and the "PlantUML Diagram" app.
+#
+# All macros share one Custom UI bundle for viewing ("view") and one for editing
+# ("editor"); the bundle looks at the macro's module key to decide what to render.
+# There is no backend function: nothing leaves the user's browser except
+# requests to this Confluence site (to read page attachments).
+
+modules:
+  macro:
+    - key: plantuml
+      title: PlantUML
+      description: Render a PlantUML diagram (rendered in your browser, no server).
+      icon: resource:view;icons/plantuml.svg
+      resource: view
+      config:
+        resource: editor
+        viewportSize: max
+        title: PlantUML
+      layout: block
+    - key: mermaid
+      title: Mermaid
+      description: Render a Mermaid diagram (flowchart, sequence, Gantt, ...).
+      icon: resource:view;icons/mermaid.svg
+      resource: view
+      config:
+        resource: editor
+        viewportSize: max
+        title: Mermaid
+      layout: block
+    - key: markdown
+      title: Markdown
+      description: Render Markdown (GitHub flavoured), from text or a page attachment.
+      icon: resource:view;icons/markdown.svg
+      resource: view
+      config:
+        resource: editor
+        viewportSize: max
+        title: Markdown
+      layout: block
+    - key: latex
+      title: LaTeX math
+      description: Render LaTeX math formulas with KaTeX.
+      icon: resource:view;icons/latex.svg
+      resource: view
+      config:
+        resource: editor
+        viewportSize: max
+        title: LaTeX math
+      layout: block
+    - key: html
+      title: HTML (static)
+      description: Show static HTML. Scripts are removed for security.
+      icon: resource:view;icons/html.svg
+      resource: view
+      config:
+        resource: editor
+        viewportSize: max
+        title: HTML (static)
+      layout: block
+    - key: csv
+      title: CSV table
+      description: Show CSV data as a table, from text or a page attachment.
+      icon: resource:view;icons/csv.svg
+      resource: view
+      config:
+        resource: editor
+        viewportSize: max
+        title: CSV table
+      layout: block
+
+resources:
+  - key: view
+    path: static/macros/build/view
+  - key: editor
+    path: static/macros/build/editor
+
+permissions:
+  scopes:
+    # Read page attachments (Markdown / CSV "attachment" source).
+    - read:attachment:confluence
+    - readonly:content.attachment:confluence
+  content:
+    styles:
+      # Mermaid, KaTeX and PlantUML put <style> blocks / style attributes into their SVG output.
+      - unsafe-inline
+
+app:
+  runtime:
+    name: nodejs26.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/5067dfbb-c6e1-4a78-8ec9-83f5a761e3a4

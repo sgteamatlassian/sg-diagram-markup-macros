@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>PlantUML without Graphviz (Smetana)</title></head>
+<body>
+  <!-- Renders all fixtures WITHOUT viz-global.js, as happens inside Forge where
+       WebAssembly is blocked by the Content Security Policy. -->
+  <p id="status">running…</p>
+  <div id="out"></div>
+  <script type="module">
+    import { renderToString } from '../vendor/plantuml/plantuml.js';
+    import { joinContinuationLines } from '../app/static/macros/src/renderers/plantuml.js';
+    const render = (lines) => new Promise((ok, err) => renderToString(lines, ok, err, { maxSvgSize: 0 }));
+    const fx = await (await fetch('./fixtures/plantuml.json')).json();
+    const results = [];
+    for (const [i, f] of fx.entries()) {
+      const svg = await render(joinContinuationLines(f.code)).catch((e) => `ERROR ${e}`);
+      const texts = [...new DOMParser().parseFromString(svg, 'image/svg+xml').querySelectorAll('text')].map((t) => t.textContent).join(' ');
+      const bad = /^ERROR|Syntax Error\?|An error has occur|Smetana.*not|Cannot/i.test(svg.startsWith('ERROR') ? svg : texts);
+      const type = (f.code.match(/^\s*(class|interface|component|node|usecase|state|object|package|rectangle|database|actor|participant|start|:)/m) || ['', '?'])[1];
+      results.push({ i, title: f.title, bad, type, note: bad ? texts.slice(0, 160) : '' });
+      if (bad || new URLSearchParams(location.search).has('all')) {
+        const d = document.createElement('div');
+        d.innerHTML = `<h4>#${i} ${f.title} ${bad ? '(ERROR)' : ''}</h4>` + (svg.startsWith('ERROR') ? `<pre>${svg}</pre>` : svg);
+        document.getElementById('out').append(d);
+      }
+    }
+    window.__results = results;
+    document.getElementById('status').textContent = `${results.filter((r) => !r.bad).length}/${results.length} OK without Graphviz`;
+  </script>
+</body>
+</html>
