@@ -19,3 +19,6 @@ test/receive.html
 vendor/
 .DS_Store
 *.log
+
+# Local documents
+*.docx
