@@ -71,8 +71,17 @@ modules:
         viewportSize: max
         title: CSV table
       layout: block
+  confluence:globalPage:
+    # The app's entry in the Confluence Apps menu: a short help page.
+    - key: home
+      title: SG Diagram and Markup Macros
+      route: sg-macros
+      icon: resource:home;icons/app.png
+      resource: home
 
 resources:
+  - key: home
+    path: static/macros/build/home
   - key: view
     path: static/macros/build/view
   - key: editor

@@ -1,6 +1,7 @@
-// Builds two Custom UI bundles from the same source:
+// Builds three Custom UI bundles from the same source:
 //   --mode view    -> build/view    (what readers see on the page)
 //   --mode editor  -> build/editor  (the macro configuration dialog)
+//   --mode home    -> build/home    (the app's help page in the Apps menu)
 // Both are static sites with relative URLs (base './'), which Forge requires.
 import { defineConfig } from 'vite';
 import { fileURLToPath } from 'node:url';

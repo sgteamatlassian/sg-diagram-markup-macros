@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SG Diagram and Markup Macros</title>
+  <link rel="stylesheet" href="./home.css">
+</head>
+<body>
+<main>
+  <header>
+    <img src="./icons/app.png" alt="" width="56" height="56">
+    <div>
+      <h1>SG Diagram and Markup Macros</h1>
+      <p class="lead">Diagrams, formulas and formatted text on Confluence pages, written as plain text. Everything is drawn in your browser; your content isn't sent to any outside service.</p>
+    </div>
+  </header>
+
+  <h2>The macros</h2>
+  <div class="cards">
+    <section class="card"><img src="./icons/plantuml.svg" alt=""><div><h3>PlantUML</h3><p>Sequence, class, activity, component and other UML diagrams.</p><code>Alice -&gt; Bob: Hello</code></div></section>
+    <section class="card"><img src="./icons/mermaid.svg" alt=""><div><h3>Mermaid</h3><p>Flowcharts, sequence diagrams, Gantt charts, state and pie charts.</p><code>flowchart LR; A --&gt; B</code></div></section>
+    <section class="card"><img src="./icons/markdown.svg" alt=""><div><h3>Markdown</h3><p>Formatted text with tables, task lists, footnotes and notes. Typed in or from an attached <code>.md</code> file.</p></div></section>
+    <section class="card"><img src="./icons/latex.svg" alt=""><div><h3>LaTeX math</h3><p>Mathematical formulas, as one formula or text with <code>$…$</code> formulas inside.</p><code>E = mc^2</code></div></section>
+    <section class="card"><img src="./icons/html.svg" alt=""><div><h3>HTML (static)</h3><p>Static HTML, such as an exported report. Scripts are removed for security.</p></div></section>
+    <section class="card"><img src="./icons/csv.svg" alt=""><div><h3>CSV table</h3><p>Comma- or semicolon-separated data as a table. Typed in or from an attached <code>.csv</code> file.</p></div></section>
+  </div>
+
+  <h2>Add a macro to a page</h2>
+  <ol>
+    <li>Edit the page and type <kbd>/</kbd> followed by the macro name, for example <kbd>/plantuml</kbd>.</li>
+    <li>Choose the macro from the list. The edit dialog opens.</li>
+    <li>Type or paste your content on the left. The preview on the right updates as you type.</li>
+    <li>Optionally add a caption, then click <b>Save</b>.</li>
+  </ol>
+  <p>To change a macro later, click its border on the page while editing, then click the pencil (<b>Edit</b>) button.</p>
+
+  <h2>Use an attached file</h2>
+  <p>PlantUML, Mermaid, Markdown and CSV can show a file attached to the same page. Attach the file to the page first, then in the edit dialog set <b>Content</b> to <b>From a page attachment</b> and choose the file. When the attachment is updated, the page shows the new version.</p>
+
+  <h2>If something looks wrong</h2>
+  <ul>
+    <li><b>Red box with an error:</b> there's a mistake in the content. The message names the line and column; fix it in the edit dialog.</li>
+    <li><b>“Attachment not found”:</b> the file was renamed or removed. Choose the file again in the edit dialog.</li>
+    <li><b>Blank in a PDF or Word export:</b> export support is still being added.</li>
+  </ul>
+
+  <p class="footer">Questions or problems? Contact the Confluence administrators.</p>
+</main>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

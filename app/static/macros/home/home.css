@@ -1,0 +1,32 @@
+/* Colours use Atlassian design tokens so light and dark themes work. */
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ds-text, #172b4d);
+  background: var(--ds-surface, #ffffff);
+}
+main { max-width: 880px; padding: 24px 32px 40px; }
+header { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 8px; }
+header img { flex: none; border-radius: 12px; }
+h1 { font-size: 24px; margin: 4px 0 4px; font-weight: 600; }
+h2 { font-size: 18px; margin: 28px 0 8px; font-weight: 600; }
+h3 { font-size: 15px; margin: 0 0 2px; font-weight: 600; }
+p { margin: 0 0 8px; }
+.lead { color: var(--ds-text-subtle, #44546f); }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.card {
+  display: flex; gap: 12px; padding: 12px;
+  border: 1px solid var(--ds-border, #dfe1e6); border-radius: 8px;
+  background: var(--ds-surface-raised, #ffffff);
+}
+.card img { width: 40px; height: 40px; flex: none; }
+.card p { color: var(--ds-text-subtle, #44546f); margin-bottom: 4px; }
+code, kbd {
+  font-family: SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px;
+  background: var(--ds-background-neutral, #f1f2f4); padding: 1px 5px; border-radius: 3px;
+}
+ol, ul { padding-left: 22px; margin: 0 0 8px; }
+li { margin-bottom: 4px; }
+.footer { margin-top: 28px; padding-top: 12px; border-top: 1px solid var(--ds-border, #dfe1e6); color: var(--ds-text-subtlest, #626f86); }
