@@ -65,6 +65,8 @@ node --env-file=tools/.env tools/migrate.mjs --env production --apply --include-
 - Writes `migration-output/<time>/report.csv` and a backup of each page's original ADF.
   Confluence page history also keeps the previous version.
 - Retries when a page was edited meanwhile (409).
+- Also converts each page's editing draft (the collaborative copy the editor loads).
+  Without this the editor shows the old macros and the next save restores them.
 - **Skipped and reported:** macros that load content from a URL (attach the file instead),
   live docs unless `--include-live`, and archived pages, which the API cannot update
   (restore, run with `--pages <id>`, archive again).

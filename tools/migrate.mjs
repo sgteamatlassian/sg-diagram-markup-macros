@@ -90,7 +90,7 @@ await mkdir(`${OUT}/backup`, { recursive: true });
 if (!APPLY) await mkdir(`${OUT}/preview`, { recursive: true });
 
 const report = [['kind', 'pageId', 'title', 'url', 'from', 'to', 'status', 'note']];
-const totals = { scanned: 0, pagesChanged: 0, converted: 0, manual: 0, failed: 0, skippedLive: 0, skippedArchived: 0 };
+const totals = { scanned: 0, pagesChanged: 0, converted: 0, manual: 0, failed: 0, skippedLive: 0, skippedArchived: 0, draftsUpdated: 0 };
 const spaceIds = new Map();
 
 async function spaceIdFor(key) {
@@ -140,6 +140,32 @@ async function fetchPage(kind, id) {
   }
 }
 
+// Confluence keeps a separate editing copy (the collaborative draft) for most pages, and
+// for every live doc. Updating the published version does not touch it, so the editor
+// would still load the old macros and the next save would bring them back (seen on the
+// sandbox: 79 of 81 pages). Convert the draft's own content too, keeping any unpublished
+// text in it.
+async function migrateDraft(kind, id) {
+  let draft;
+  try {
+    draft = await api('GET', `/wiki/api/v2/${kind}/${id}?body-format=atlas_doc_format&get-draft=true`);
+  } catch (e) {
+    if (e.status === 404) return;
+    throw e;
+  }
+  if (draft.status !== 'draft') return;
+  const { adf, changes } = convertDocument(JSON.parse(draft.body.atlas_doc_format.value), target);
+  if (!changes.some((c) => c.status === 'converted')) return;
+  await api('PUT', `/wiki/api/v2/${kind}/${id}`, {
+    id,
+    status: 'draft',
+    title: draft.title,
+    body: { representation: 'atlas_doc_format', value: JSON.stringify(adf) },
+    version: { number: draft.version.number },
+  });
+  totals.draftsUpdated++;
+}
+
 async function migrate(kind0, id) {
   for (let attempt = 0; attempt < 3; attempt++) {
     const { kind, page } = await fetchPage(kind0, id);
@@ -186,6 +212,7 @@ async function migrate(kind0, id) {
         if (e.status === 409 && attempt < 2) continue; // edited meanwhile: re-read and convert again
         throw e;
       }
+      await migrateDraft(kind, id);
     }
     report.push(...rowsFor());
     totals.pagesChanged++;
@@ -210,7 +237,7 @@ for await (const { kind, id } of candidates()) {
 const csv = report.map((r) => r.map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
 await writeFile(`${OUT}/report.csv`, csv + '\n');
 console.log(
-  `\n${APPLY ? 'Updated' : 'Would update'} ${totals.pagesChanged} page(s): ${totals.converted} macro(s) converted, ` +
+  `\n${APPLY ? 'Updated' : 'Would update'} ${totals.pagesChanged} page(s) (${totals.draftsUpdated} editing drafts too): ${totals.converted} macro(s) converted, ` +
     `${totals.manual} need manual work, ${totals.skippedLive} live doc(s) and ${totals.skippedArchived} archived page(s) skipped, ${totals.failed} page(s) failed.` +
     (onlyPages ? '' : ` Scanned ${totals.scanned}.`) +
     `\nReport: ${OUT}/report.csv`,
