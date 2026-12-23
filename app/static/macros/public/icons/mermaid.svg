@@ -1,1 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#FF3670"/><text x="16" y="21" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">MM</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 32 32" role="img" aria-labelledby="mermaid-title mermaid-desc">
+  <title id="mermaid-title">Mermaid</title>
+  <desc id="mermaid-desc">A flowchart branches from one diamond into two nodes.</desc>
+  <rect width="32" height="32" rx="6" fill="#005D98"/>
+  <path d="M16 12v5.5M8 23v-5.5h16V23" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M14.75 4.25Q16 3 17.25 4.25L21 8Q22.25 9.25 21 10.5L17.25 14.25Q16 15.5 14.75 14.25L11 10.5Q9.75 9.25 11 8Z" fill="#8AB7E9"/>
+  <rect x="4" y="20.5" width="8" height="7.5" rx="1.75" fill="#8AB7E9"/>
+  <rect x="20" y="20.5" width="8" height="7.5" rx="1.75" fill="#8AB7E9"/>
+</svg>

@@ -1,1 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#172B4D"/><text x="16" y="21" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">MD</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 32 32" role="img" aria-labelledby="markdown-title markdown-desc">
+  <title id="markdown-title">Markdown</title>
+  <desc id="markdown-desc">A capital M beside a downward arrow.</desc>
+  <rect width="32" height="32" rx="6" fill="#005D98"/>
+  <path d="M4 22.1V9.9Q4 9.2 4.7 9.2H6.65Q7.18 9.2 7.5 9.71L10.6 14.78L13.7 9.71Q14.02 9.2 14.55 9.2H16.5Q17.2 9.2 17.2 9.9V22.1Q17.2 22.8 16.5 22.8H14.65Q13.95 22.8 13.95 22.1V15.08L11.2 19.39Q10.6 20.25 10 19.39L7.25 15.08V22.1Q7.25 22.8 6.55 22.8H4.7Q4 22.8 4 22.1Z" fill="#FFFFFF"/>
+  <path d="M24 10.6v10.8M20.25 17.65 24 21.4l3.75-3.75" stroke="#8AB7E9" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>
